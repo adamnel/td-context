@@ -1,0 +1,90 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/dtcg/2025.10/token.schema.json",
+
+  "color": {
+    "$description": "Semantic color tokens. Use these in component and application code.",
+
+    "text": {
+      "default":     { "$value": "{palette.gray.900}", "$type": "color", "$description": "Primary text" },
+      "muted":       { "$value": "{palette.gray.500}", "$type": "color", "$description": "Secondary, de-emphasized text" },
+      "subtle":      { "$value": "{palette.gray.400}", "$type": "color", "$description": "Tertiary, placeholder text" },
+      "accent":      { "$value": "{palette.blue.600}", "$type": "color", "$description": "Links, emphasized interactive text" },
+      "destructive": { "$value": "{palette.red.600}", "$type": "color", "$description": "Error messages, dangerous action text" },
+      "success":     { "$value": "{palette.green.600}", "$type": "color", "$description": "Success messages, positive state text" },
+      "warning":     { "$value": "{palette.orange.600}", "$type": "color", "$description": "Warning messages, caution text" },
+      "inverse":     { "$value": "{palette.white}", "$type": "color", "$description": "Text on dark/accent surfaces" }
+    },
+
+    "surface": {
+      "default":     { "$value": "{palette.white}", "$type": "color", "$description": "Page background, default canvas" },
+      "raised":      { "$value": "{palette.white}", "$type": "color", "$description": "Cards, elevated containers" },
+      "sunken":      { "$value": "{palette.gray.50}", "$type": "color", "$description": "Recessed areas, well backgrounds" },
+      "overlay":     { "$value": "{palette.white}", "$type": "color", "$description": "Modals, popovers, dropdowns" },
+      "accent":      { "$value": "{palette.blue.600}", "$type": "color", "$description": "Primary action backgrounds" },
+      "destructive": { "$value": "{palette.red.600}", "$type": "color", "$description": "Destructive action backgrounds" },
+      "success":     { "$value": "{palette.green.50}", "$type": "color", "$description": "Success state backgrounds" },
+      "warning":     { "$value": "{palette.orange.50}", "$type": "color", "$description": "Warning state backgrounds" },
+      "muted":       { "$value": "{palette.gray.100}", "$type": "color", "$description": "Subtle background, secondary surfaces" }
+    },
+
+    "border": {
+      "default":     { "$value": "{palette.gray.200}", "$type": "color", "$description": "Standard borders, dividers" },
+      "muted":       { "$value": "{palette.gray.100}", "$type": "color", "$description": "Subtle borders, light dividers" },
+      "accent":      { "$value": "{palette.blue.600}", "$type": "color", "$description": "Active state borders, selected items" },
+      "destructive": { "$value": "{palette.red.300}", "$type": "color", "$description": "Error state borders" },
+      "success":     { "$value": "{palette.green.300}", "$type": "color", "$description": "Success state borders" },
+      "warning":     { "$value": "{palette.orange.300}", "$type": "color", "$description": "Warning state borders" },
+      "focus":       { "$value": "{palette.blue.500}", "$type": "color", "$description": "Focus ring color" }
+    }
+  },
+
+  "space": {
+    "$description": "Spacing scale for padding, margin, and gap.",
+    "xs":  { "$value": "4px",  "$type": "dimension", "$description": "Tight spacing — icon gaps, inline padding" },
+    "sm":  { "$value": "8px",  "$type": "dimension", "$description": "Compact spacing — form field gaps, small card padding" },
+    "md":  { "$value": "16px", "$type": "dimension", "$description": "Standard spacing — card padding, section gaps" },
+    "lg":  { "$value": "24px", "$type": "dimension", "$description": "Generous spacing — section separators, card groups" },
+    "xl":  { "$value": "32px", "$type": "dimension", "$description": "Large spacing — page section breaks" },
+    "2xl": { "$value": "48px", "$type": "dimension", "$description": "Extra large — major layout divisions" }
+  },
+
+  "font": {
+    "size": {
+      "$description": "Type scale.",
+      "xs":   { "$value": "12px", "$type": "dimension", "$description": "Captions, helper text" },
+      "sm":   { "$value": "14px", "$type": "dimension", "$description": "Secondary text, labels" },
+      "base": { "$value": "16px", "$type": "dimension", "$description": "Body text" },
+      "lg":   { "$value": "18px", "$type": "dimension", "$description": "Large body, subtitles" },
+      "xl":   { "$value": "20px", "$type": "dimension", "$description": "Section headings" },
+      "2xl":  { "$value": "24px", "$type": "dimension", "$description": "Page headings" },
+      "3xl":  { "$value": "30px", "$type": "dimension", "$description": "Display headings" },
+      "4xl":  { "$value": "36px", "$type": "dimension", "$description": "Hero headings" }
+    },
+    "weight": {
+      "normal": { "$value": 400, "$type": "fontWeight" },
+      "medium": { "$value": 500, "$type": "fontWeight" },
+      "semibold": { "$value": 600, "$type": "fontWeight" },
+      "bold":   { "$value": 700, "$type": "fontWeight" }
+    },
+    "family": {
+      "sans":  { "$value": "Inter, system-ui, -apple-system, sans-serif", "$type": "fontFamily", "$description": "Default body and UI font" },
+      "mono":  { "$value": "Roboto Mono, monospace", "$type": "fontFamily", "$description": "Code and technical content" }
+    }
+  },
+
+  "radius": {
+    "$description": "Border radius scale.",
+    "sm":   { "$value": "4px",    "$type": "dimension" },
+    "md":   { "$value": "8px",    "$type": "dimension" },
+    "lg":   { "$value": "12px",   "$type": "dimension" },
+    "xl":   { "$value": "16px",   "$type": "dimension" },
+    "full": { "$value": "9999px", "$type": "dimension", "$description": "Pill shape, circular elements" }
+  },
+
+  "shadow": {
+    "$description": "Elevation shadows.",
+    "sm":  { "$value": [{ "offsetX": "0px", "offsetY": "1px", "blur": "2px", "spread": "0px", "color": "#0000000d" }], "$type": "shadow", "$description": "Subtle lift — cards, inputs" },
+    "md":  { "$value": [{ "offsetX": "0px", "offsetY": "4px", "blur": "6px", "spread": "-1px", "color": "#0000001a" }], "$type": "shadow", "$description": "Moderate lift — dropdowns, popovers" },
+    "lg":  { "$value": [{ "offsetX": "0px", "offsetY": "10px", "blur": "15px", "spread": "-3px", "color": "#0000001a" }], "$type": "shadow", "$description": "High lift — modals, dialogs" }
+  }
+}

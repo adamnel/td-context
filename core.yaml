@@ -1,0 +1,411 @@
+# Teradata Design System — Component Definitions
+# Machine-readable specs: anatomy, props, variants, states, token references.
+# Source of truth for generating code, docs, and Figma assets.
+
+components:
+
+  Button:
+    category: action
+    status: stable
+    description: Triggers an action or navigates. Primary interaction element.
+    when_to_use:
+      - Form submission
+      - Triggering actions (save, delete, confirm)
+      - Navigation to a new view when styled as a link
+    when_not_to_use:
+      - Navigating to an external URL (use a link)
+      - Toggling state (use Switch or Checkbox)
+      - Selecting from options (use Select or RadioGroup)
+    anatomy:
+      - root: The button container
+      - label: Text content
+      - leadingIcon: Optional icon before label
+      - trailingIcon: Optional icon after label
+    props:
+      variant:
+        type: enum
+        values: [default, destructive, outline, ghost, link]
+        default: default
+        description: Visual style indicating the button's purpose
+      size:
+        type: enum
+        values: [sm, md, lg, icon]
+        default: md
+        description: Button dimensions
+      disabled:
+        type: boolean
+        default: false
+      loading:
+        type: boolean
+        default: false
+        description: Shows loading spinner, disables interaction
+      asChild:
+        type: boolean
+        default: false
+        description: Renders as the child element (for composition)
+    states:
+      default: Standard resting state
+      hover: Slight background shift
+      active: Pressed — darker background
+      focus: Focus ring using color-border-focus
+      disabled: Reduced opacity, no pointer events
+      loading: Spinner replaces leadingIcon, interaction disabled
+    tokens:
+      - color-surface-accent (default variant background)
+      - color-text-inverse (default variant text)
+      - color-surface-destructive (destructive variant background)
+      - color-border-default (outline variant border)
+      - color-border-focus (focus ring)
+      - radius-md
+      - space-sm (padding-x for sm)
+      - space-md (padding-x for md)
+      - font-size-sm (sm size)
+      - font-size-base (md size)
+      - font-weight-medium
+    related: [Dialog, Alert, Card]
+
+  DataTable:
+    category: data-display
+    status: stable
+    description: Displays structured tabular data with sorting, filtering, pagination, and row selection.
+    when_to_use:
+      - Displaying collections of structured records
+      - Data that users need to sort, filter, or search
+      - Bulk actions on multiple items
+    when_not_to_use:
+      - Simple key-value display (use a description list)
+      - Fewer than 3 items (use a Card list)
+      - Deeply nested data (use a Tree)
+    anatomy:
+      - root: Table container
+      - toolbar: Filters, search, bulk actions above the table
+      - header: Column headers with sort controls
+      - row: Individual data row
+      - cell: Single data cell
+      - pagination: Page navigation below the table
+      - emptyState: Shown when no data matches filters
+    props:
+      columns:
+        type: array
+        description: Column definitions — key, label, sortable, width, render function
+      data:
+        type: array
+        description: Row data array
+      sortable:
+        type: boolean
+        default: true
+      selectable:
+        type: boolean
+        default: false
+        description: Enables row checkboxes for bulk actions
+      pagination:
+        type: boolean
+        default: true
+      pageSize:
+        type: number
+        default: 25
+      loading:
+        type: boolean
+        default: false
+      striped:
+        type: boolean
+        default: false
+        description: Alternating row backgrounds for readability
+      stickyHeader:
+        type: boolean
+        default: false
+    states:
+      default: Populated table with data
+      loading: Skeleton rows
+      empty: Empty state message with optional action
+      error: Error message with retry action
+    tokens:
+      - color-surface-default (table background)
+      - color-surface-sunken (striped row background)
+      - color-border-muted (row dividers)
+      - color-text-default (cell text)
+      - color-text-muted (secondary cell text)
+      - color-surface-accent (selected row highlight)
+      - space-sm (cell padding)
+      - space-md (toolbar padding)
+      - font-size-sm (cell text)
+      - font-size-xs (pagination)
+      - font-weight-semibold (header text)
+    related: [Card, Tabs, Navigation]
+
+  Dialog:
+    category: overlay
+    status: stable
+    description: Modal overlay for focused tasks, confirmations, or forms that require user attention.
+    when_to_use:
+      - Confirming destructive actions
+      - Focused form entry that shouldn't lose context
+      - Important information requiring acknowledgment
+    when_not_to_use:
+      - Simple notifications (use Alert)
+      - Non-blocking information (use Toast)
+      - Complex multi-step flows (use a full page)
+    anatomy:
+      - overlay: Backdrop behind the dialog
+      - container: The dialog box
+      - header: Title and optional description
+      - body: Main content area
+      - footer: Action buttons (confirm/cancel)
+      - closeButton: X button in header
+    props:
+      open:
+        type: boolean
+        default: false
+      onOpenChange:
+        type: function
+        description: Callback when open state changes
+      title:
+        type: string
+        description: Dialog heading (required for accessibility)
+      description:
+        type: string
+        description: Optional subheading
+      modal:
+        type: boolean
+        default: true
+        description: When true, prevents interaction with content behind
+    states:
+      closed: Not visible
+      open: Visible with backdrop, focus trapped inside
+      closing: Exit animation
+    tokens:
+      - color-surface-overlay (dialog background)
+      - shadow-lg (dialog elevation)
+      - radius-lg (dialog corners)
+      - space-lg (dialog padding)
+      - color-text-default (title)
+      - color-text-muted (description)
+      - color-border-default (optional header/footer dividers)
+    related: [Alert, Button, Card]
+
+  Alert:
+    category: feedback
+    status: stable
+    description: Displays a status message — informational, success, warning, or error.
+    when_to_use:
+      - Form validation feedback
+      - System status messages
+      - Important inline notifications
+    when_not_to_use:
+      - Ephemeral notifications (use Toast)
+      - Confirming actions (use Dialog)
+      - Page-level banners (use Banner)
+    anatomy:
+      - root: Alert container
+      - icon: Status icon (auto-selected by variant)
+      - title: Optional bold heading
+      - description: Message content
+      - action: Optional action button or link
+      - closeButton: Optional dismiss control
+    props:
+      variant:
+        type: enum
+        values: [default, destructive, success, warning]
+        default: default
+      title:
+        type: string
+      closable:
+        type: boolean
+        default: false
+    states:
+      default: Standard display
+      dismissing: Exit animation on close
+    tokens:
+      - color-surface-default (default variant background)
+      - color-surface-destructive (destructive variant)
+      - color-surface-success (success variant)
+      - color-surface-warning (warning variant)
+      - color-text-default (title)
+      - color-text-muted (description)
+      - color-border-default (default border)
+      - color-border-destructive (destructive border)
+      - color-border-success (success border)
+      - color-border-warning (warning border)
+      - radius-md
+      - space-md (padding)
+      - font-size-sm (description)
+      - font-weight-semibold (title)
+    related: [Dialog, Button]
+
+  Card:
+    category: container
+    status: stable
+    description: Content container with optional header, body, and footer sections.
+    when_to_use:
+      - Grouping related content
+      - Dashboard widgets
+      - List items that need more than a single line
+    when_not_to_use:
+      - Full-width content sections (use a plain container)
+      - Interactive selections (use a list with selection)
+    anatomy:
+      - root: Card container
+      - header: Title, description, optional actions
+      - body: Main content area
+      - footer: Secondary actions, metadata
+    props:
+      variant:
+        type: enum
+        values: [default, outline]
+        default: default
+      interactive:
+        type: boolean
+        default: false
+        description: When true, entire card is clickable with hover state
+    states:
+      default: Static display
+      hover: Slight elevation increase (interactive only)
+      focus: Focus ring (interactive only)
+    tokens:
+      - color-surface-raised (card background)
+      - color-border-default (outline variant)
+      - shadow-sm (default elevation)
+      - shadow-md (hover elevation for interactive)
+      - radius-lg (card corners)
+      - space-md (card padding)
+      - space-sm (gap between header/body/footer)
+      - color-text-default (header title)
+      - color-text-muted (header description, footer)
+      - font-size-lg (header title)
+      - font-weight-semibold (header title)
+    related: [DataTable, Dialog, Button]
+
+  Navigation:
+    category: navigation
+    status: stable
+    description: Wayfinding components — sidebar nav, breadcrumbs, and top bar.
+    when_to_use:
+      - Primary app navigation (sidebar)
+      - Hierarchical location indication (breadcrumbs)
+      - Top-level section switching (top bar)
+    when_not_to_use:
+      - In-page content switching (use Tabs)
+      - Action menus (use DropdownMenu)
+    anatomy:
+      - root: Navigation container
+      - group: Section of related nav items, optional label
+      - item: Individual nav link
+      - itemIcon: Optional icon for nav item
+      - itemLabel: Text label for nav item
+      - itemBadge: Optional count/status badge
+      - separator: Divider between groups
+    props:
+      orientation:
+        type: enum
+        values: [vertical, horizontal]
+        default: vertical
+      collapsed:
+        type: boolean
+        default: false
+        description: Icon-only mode (vertical sidebar)
+    states:
+      default: Resting state
+      active: Current page/section highlighted
+      hover: Subtle background highlight
+      focus: Focus ring
+      collapsed: Icons only, labels as tooltips
+    tokens:
+      - color-surface-default (nav background)
+      - color-surface-muted (active item background)
+      - color-text-default (item text)
+      - color-text-muted (inactive item text)
+      - color-text-accent (active item text)
+      - color-border-muted (separators)
+      - space-sm (item padding)
+      - space-xs (icon-to-label gap)
+      - radius-sm (item corners)
+      - font-size-sm (item label)
+      - font-weight-medium (active item)
+    related: [Tabs, Button]
+
+  CodeSnippet:
+    category: data-display
+    status: stable
+    description: Syntax-highlighted code display with optional copy-to-clipboard action.
+    when_to_use:
+      - Displaying code examples in documentation
+      - Showing API responses or configuration
+      - Terminal/CLI output
+    when_not_to_use:
+      - Editable code (use a code editor component)
+      - Inline code references (use inline code formatting)
+    anatomy:
+      - root: Code block container
+      - header: Optional language label and copy button
+      - code: The highlighted code content
+      - lineNumbers: Optional line number gutter
+      - copyButton: Copy-to-clipboard action
+    props:
+      language:
+        type: string
+        description: Programming language for syntax highlighting
+      showLineNumbers:
+        type: boolean
+        default: false
+      showCopyButton:
+        type: boolean
+        default: true
+      maxHeight:
+        type: string
+        description: Scrollable height limit (e.g., "400px")
+    states:
+      default: Displaying code
+      copied: Brief "Copied!" feedback on copy button
+    tokens:
+      - color-surface-sunken (code block background)
+      - color-text-default (code text)
+      - color-border-muted (container border)
+      - radius-md (container corners)
+      - space-md (container padding)
+      - space-sm (header padding)
+      - font-family-mono
+      - font-size-sm (code text)
+    related: [Card, Tabs]
+
+  Tabs:
+    category: navigation
+    status: stable
+    description: Organizes content into switchable panels within a single view.
+    when_to_use:
+      - Multiple related content sections in one view
+      - Settings organized by category
+      - Switching between data views (table vs chart)
+    when_not_to_use:
+      - Sequential steps (use Stepper)
+      - App-level navigation (use Navigation)
+      - Filtering data (use filter controls)
+    anatomy:
+      - root: Tabs container
+      - tabList: Row of tab triggers
+      - tab: Individual tab trigger
+      - tabPanel: Content area for the active tab
+    props:
+      defaultValue:
+        type: string
+        description: Initially active tab
+      orientation:
+        type: enum
+        values: [horizontal, vertical]
+        default: horizontal
+    states:
+      default: First tab active
+      active: Selected tab highlighted
+      hover: Subtle indicator on unselected tab
+      focus: Focus ring on tab trigger
+      disabled: Tab visible but not selectable
+    tokens:
+      - color-text-default (active tab)
+      - color-text-muted (inactive tab)
+      - color-border-accent (active tab indicator)
+      - color-border-muted (tab list border)
+      - space-sm (tab padding)
+      - space-md (tab panel padding)
+      - font-size-sm (tab label)
+      - font-weight-medium (active tab)
+      - radius-sm (tab corners, if boxed variant)
+    related: [Navigation, Card]

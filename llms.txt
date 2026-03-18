@@ -1,0 +1,47 @@
+# Teradata Design System
+
+> Framework-agnostic design tokens, component specs, and AI context files for
+> building consistent Teradata product UIs.
+
+Use these components and tokens as the source of truth for all UI work.
+Do not invent new components when an existing one fits.
+Do not hardcode color, spacing, or typography values — use tokens.
+Component names describe function, not appearance.
+Read the relevant spec in specs/components/ before generating or modifying any component.
+
+## Foundations
+
+- [Design Tokens — Semantic](tokens/semantic.tokens.json): Color, spacing, typography, radius, shadow tokens (W3C DTCG format)
+- [Design Tokens — Palette](tokens/palette.tokens.json): Raw color scales (reference only — use semantic tokens in code)
+- [Token Reference — CSS](tokens.css): Generated CSS custom properties (closed set)
+- [Color](specs/foundations/color.md): Color roles, usage guidance, dark mode
+- [Spacing](specs/foundations/spacing.md): Spacing scale, usage patterns
+- [Typography](specs/foundations/typography.md): Type scale, font families, heading hierarchy
+- [Elevation](specs/foundations/elevation.md): Shadow levels, surface stacking
+- [Radius](specs/foundations/radius.md): Border radius scale
+
+## Core Components
+
+- [Button](specs/components/button.md): Actions, form submission, navigation triggers
+- [DataTable](specs/components/data-table.md): Structured tabular data display with sorting, filtering, pagination
+- [Dialog](specs/components/dialog.md): Modal overlays for focused tasks and confirmations
+- [Alert](specs/components/alert.md): Status messages, feedback, notifications
+- [Card](specs/components/card.md): Content containers with header, body, footer anatomy
+- [Navigation](specs/components/navigation.md): Wayfinding — sidebar, breadcrumbs, top bar
+- [CodeSnippet](specs/components/code-snippet.md): Syntax-highlighted code display with copy action
+- [Tabs](specs/components/tabs.md): Content organization within a single view
+
+## Patterns
+
+- [Form Layout](specs/patterns/form-layout.md): Standard form arrangements and validation
+- [Data View](specs/patterns/data-view.md): Table + filters + actions composition
+
+## Machine-Readable
+
+- [Component Definitions](core.yaml): Full component specs as structured YAML (anatomy, props, variants, states, token refs)
+- [Registry](registry.json): shadcn/ui-compatible registry manifest for AI tool consumption
+
+## Optional
+
+- [AGENTS.md](AGENTS.md): AI agent rules file — read this for coding guidelines
+- [Style Dictionary Config](sd.config.json): Build config for generating platform-specific token outputs
